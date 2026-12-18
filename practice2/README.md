@@ -29,7 +29,7 @@
 
 В `no_gripper_box` перед созданием среды меняю только вес `gripper_box` с 4 на 0.
 
-Предполагаю, что в таком случае робот научится просто стоять на месте. Ожидаю снижения mean_reward относительно baseline и SR 0/10. [Гипотеза до запуска](https://github.com/Matvey26/practicum-physical-ai/blob/ef15160347c0179e8cef004be7dd750da81272ee/practice2/hypothesis.md).
+Предполагаю, что в таком случае робот научится просто стоять на месте. Ожидаю снижения mean_reward относительно baseline и SR 0/10.
 
 ## Первая попытка на CPU
 
