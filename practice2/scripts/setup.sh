@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 
-root=$(cd "$(dirname "$0")/.." && pwd)
+root=$(cd "$(dirname "$0")/../.." && pwd)
 dir=${1:-ap-physicalai-1}
 mkdir "$dir"
 cd "$dir"
@@ -10,7 +10,7 @@ git init -q
 git remote add origin https://git@git.sourcecraft.dev/practicum/ap-physicalai-1.git
 git fetch --depth 1 origin 70ea0fe0e039846126bd0f87f38738b710a0d515
 git checkout -q FETCH_HEAD
-git apply "$root/practice2/train.patch" "$root/practice2/inference.patch" "$root/practice1/docker.patch"
+git apply "$root/practice2/patches/train.patch" "$root/practice2/patches/inference.patch" "$root/practice1/docker.patch"
 cp "$root/practice2/requirements.txt" .
 
 uv venv --python 3.12.13

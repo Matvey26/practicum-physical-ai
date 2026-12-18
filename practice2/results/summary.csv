@@ -1,7 +1,0 @@
-experiment,transitions,seconds,mean_reward,delta_reward,success,delta_success,reached,grasp,eval_reward,min_gap_cm,max_qpos_shift,distance_cm
-baseline,2562560,881,469.02,0.0,0,0,0,0,437.28,4.31,1.267,37.96
-max_iters_500,1280000,528,414.34,-54.68,0,0,0,0,390.81,3.99,3.339,40.55
-box_target_strong,2562560,863,714.09,245.07,0,0,0,0,415.45,5.75,1.293,36.87
-qpos_strong,2562560,716,4477.37,4008.35,0,0,0,0,106.81,38.37,0.03,36.8
-no_gripper_box,2562560,719,81.76,-387.27,0,0,0,0,106.73,38.35,0.031,36.8
-envs_32,1281280,593,464.09,-4.94,0,0,1,0,403.34,3.6,2.479,37.61

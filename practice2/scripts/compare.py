@@ -12,11 +12,11 @@ BOLD = ImageFont.truetype(findfont("DejaVu Sans:bold"), 24)
 
 
 def main():
-    root = Path(__file__).resolve().parent / "results"
+    root = Path(__file__).resolve().parents[1] / "02_gpu" / "results"
     if Path("comparison.mp4").exists():
         raise FileExistsError("comparison.mp4")
-    data = [np.genfromtxt(root / f"{name}.csv", names=True, delimiter=",") for name in NAMES]
-    videos = [imageio.get_reader(root / f"{name}.mp4") for name in NAMES]
+    data = [np.genfromtxt(root / "episodes" / f"{name}.csv", names=True, delimiter=",") for name in NAMES]
+    videos = [imageio.get_reader(root / "video" / f"{name}.mp4") for name in NAMES]
     for rows, video in zip(data, videos):
         np.testing.assert_array_equal(rows["seed"], np.arange(42, 52))
         assert (rows["steps"] == 150).all()

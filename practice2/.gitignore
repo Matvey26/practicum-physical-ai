@@ -1,5 +1,0 @@
-logs/*/model_*.pt
-!logs/*/model_1000.pt
-!logs/max_iters_500/model_499.pt
-!logs/baseline/model_50.pt
-!logs/baseline/model_500.pt

@@ -12,4 +12,4 @@
 ## Практика
 
 1. [Введение в Physical AI](practice1/README.md). Обучение Franka Panda и проверка робастности.
-2. [Архитектура решений](practice2/colab/README.md). Как число сред и веса награды повлияли на перенос кубика. [Сравнение трёх моделей на видео](practice2/colab/results/comparison.mp4) · [Первая серия на CPU](practice2/README.md).
+2. [Архитектура решений](practice2/README.md). Почему на CPU ни одна модель не подняла кубик и что получилось на T4. [Сравнение трёх моделей на видео](practice2/02_gpu/results/video/comparison.mp4).

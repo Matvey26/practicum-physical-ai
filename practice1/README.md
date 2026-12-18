@@ -24,7 +24,7 @@
 
 В [пяти эпизодах через VNC](logs/my_first_run/inference.png) картина та же. Рука поворачивается к кубику, опускается и упирается в него сбоку. До переноса дело не доходит.
 
-Проверил [10 эпизодов](logs/my_first_run/ppo.mp4) на финальном чекпоинте. В лучшем случае центр кубика поднялся с 30 до 30,82 мм. Получилось [0/10](../practice2/results/baseline.csv), с [кубиком в точке (0,15, 0,10)](results/ppo_cube.csv) и с [шумом 0,02](results/ppo_noise.csv) тоже по 0/10. При таком результате оценить, когда число захватов упадёт вдвое, нельзя.
+Проверил [10 эпизодов](logs/my_first_run/ppo.mp4) на финальном чекпоинте. В лучшем случае центр кубика поднялся с 30 до 30,82 мм. Получилось [0/10](../practice2/01_cpu/results/episodes/baseline.csv), с [кубиком в точке (0,15, 0,10)](results/ppo_cube.csv) и с [шумом 0,02](results/ppo_noise.csv) тоже по 0/10. При таком результате оценить, когда число захватов упадёт вдвое, нельзя.
 
 ### Как получил модель для эксперимента
 
@@ -89,7 +89,7 @@ docker build -f environment/Dockerfile.cpu -t panda-cpu .
 docker run --rm -d --name panda -p 127.0.0.1:6080:6080 \
   -v "$PWD:/workspace" \
   -v "$PWD/.venv/lib/python3.12/site-packages/mujoco_playground/external_deps:/opt/venv/lib/python3.12/site-packages/mujoco_playground/external_deps:ro" \
-  -v "$PWD/../practice2/logs:/models:ro" panda-cpu
+  -v "$PWD/../practice2/01_cpu/logs:/models:ro" panda-cpu
 docker exec panda python3 -m pytest tests -v
 docker exec panda python3 panda_teleop.py
 docker exec panda python3 inference.py --checkpoint /models/baseline/model_1000.pt --episodes 5

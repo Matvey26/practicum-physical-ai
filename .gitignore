@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Локальный клон задания и промежуточные чекпоинты
+/ap-physicalai-1/
+/practice2/*/logs/*/model_*.pt
+!/practice2/*/logs/*/model_1000.pt
+!/practice2/*/logs/max_iters_500/model_499.pt

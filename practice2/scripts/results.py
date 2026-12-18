@@ -9,7 +9,8 @@ import numpy as np
 from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
+CPU = ROOT / "01_cpu"
 
 CHANGES = {
     "baseline": {},
@@ -57,23 +58,21 @@ def summarize(directory):
     logs = directory / "logs"
     results = directory / "results"
     base = read_config(logs / "baseline")
-    episodes = read_episodes(results / "baseline.csv")
+    episodes = read_episodes(results / "episodes" / "baseline.csv")
     gpu = base["device"].startswith("cuda")
     if gpu:
-        cpu = read_config(ROOT / "logs" / "baseline")
+        cpu = read_config(CPU / "logs" / "baseline")
         assert base == cpu | {"device": "cuda:0", "num_envs": 4096}
-        control = read_episodes(ROOT / "results" / "baseline.csv")
+        control = read_episodes(CPU / "results" / "episodes" / "baseline.csv")
         for field in ["x", "y"]:
             np.testing.assert_array_equal(episodes[field], control[field])
     extra = None
     if (results / "extra").exists():
         extra = read_episodes(results / "extra" / "baseline.csv", 1000, 100)
-        if (results / "cpu").exists():
-            for name in CHANGES:
-                control = read_episodes(results / "cpu" / f"{name}.csv", 1000, 100)
-                for field in ["x", "y"]:
-                    np.testing.assert_array_equal(control[field], extra[field])
-                print("CPU", name, int(control["success"].sum()), "/ 100")
+        if gpu:
+            control = read_episodes(CPU / "results" / "extra" / "baseline.csv", 1000, 100)
+            for field in ["x", "y"]:
+                np.testing.assert_array_equal(control[field], extra[field])
     curves = {}
     table = []
     for name, changes in CHANGES.items():
@@ -93,7 +92,7 @@ def summarize(directory):
         assert np.isfinite(rewards).all(), name
         last_reward = re.findall(r"Mean reward:\s*(\S+)", log)[-1]
         assert last_reward == f"{rewards[-1]:.2f}", name
-        data = read_episodes(results / f"{name}.csv")
+        data = read_episodes(results / "episodes" / f"{name}.csv")
         for field in ["x", "y", "noise"]:
             np.testing.assert_array_equal(data[field], episodes[field])
         row = dict(
@@ -151,6 +150,6 @@ def plot(curves, results):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("directory", nargs="?", type=Path, default=ROOT)
+    parser.add_argument("directory", nargs="?", type=Path, default=ROOT / "02_gpu")
     args = parser.parse_args()
     plot(summarize(args.directory), args.directory / "results")
