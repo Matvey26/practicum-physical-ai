@@ -1,0 +1,25 @@
+box_target_strong
+box_target_strong Tesla T4 [CudaDevice(id=0)] 4096 1001
+Key device -- {CudaDevice(id=0)}
+50 Mean reward: 497.61
+100 Mean reward: 666.54
+150 Mean reward: 798.00
+200 Mean reward: 858.48
+250 Mean reward: 861.11
+300 Mean reward: 927.45
+350 Mean reward: 1019.21
+400 Mean reward: 985.50
+450 Mean reward: 1033.63
+499 Mean reward: 1026.89
+500 Mean reward: 1064.90
+550 Mean reward: 1010.19
+600 Mean reward: 1023.73
+650 Mean reward: 1079.11
+700 Mean reward: 1019.38
+750 Mean reward: 1067.68
+800 Mean reward: 1091.04
+850 Mean reward: 1032.87
+900 Mean reward: 1065.73
+950 Mean reward: 1094.34
+1000 Mean reward: 1038.26
+Обучение завершено за 4300 с

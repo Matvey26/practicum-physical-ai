@@ -1,0 +1,30 @@
+diff --git a/train.py b/train.py
+index ab8970c..6f56fee 100644
+--- a/train.py
++++ b/train.py
+@@ -68,6 +68,8 @@ def resolve_log_dir(args) -> str:
+ def main():
+     args = parse_args()
+
++    torch.manual_seed(args.seed)
++    torch.set_num_threads(3)
+     device = default_torch_device(args.device)
+     num_envs = default_num_envs(args.num_envs)
+     device_rank = rslrl_brax_wrapper_jax_device_rank(device)
+@@ -83,6 +85,16 @@ def main():
+
+     env_cfg = registry.get_default_config(ENV_NAME)
+     apply_mjx_overrides_to_playground_cfg(env_cfg)
++    if args.exp_name == "box_target_strong":
++        env_cfg.reward_config.scales.box_target = 40.0
++    elif args.exp_name == "qpos_strong":
++        env_cfg.reward_config.scales.robot_target_qpos = 30.0
++    elif args.exp_name == "no_gripper_box":
++        env_cfg.reward_config.scales.gripper_box = 0.0
++
++    with open(os.path.join(log_dir, "env.json"), "x") as f:
++        json.dump(dict(num_envs=num_envs, device=device, **env_cfg.to_dict()), f, indent=2)
++
+     raw_env = registry.load(ENV_NAME, config=env_cfg)
+
+     brax_env = wrapper_torch.RSLRLBraxWrapper(

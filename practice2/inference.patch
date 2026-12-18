@@ -1,0 +1,81 @@
+diff --git a/inference.py b/inference.py
+index b8cbcba..23ad8dc 100644
+--- a/inference.py
++++ b/inference.py
+@@ -7,6 +7,7 @@
+ """
+
+ import argparse
++import csv
+ import os
+
+ from device_utils import (
+@@ -42,6 +43,7 @@ def parse_args() -> argparse.Namespace:
+                              "По умолчанию сохраняется рядом с чекпоинтом.")
+     parser.add_argument("--episodes", type=int, default=5,
+                         help="Количество эпизодов (default: 5)")
++    parser.add_argument("--csv", help="Сохранить метрики по эпизодам без запуска viewer")
+     parser.add_argument("--seed", type=int, default=42,
+                         help="Random seed (default: 42)")
+     parser.add_argument("--cube_x", type=float, default=None,
+@@ -221,6 +223,7 @@ def run_interactive(env, policy, args, env_cfg, is_dict_obs):
+                 max_cube_z = max(max_cube_z, _cube_z(state))
+                 final_pos_err = _pos_err(state)
+
++                mj_data.mocap_pos[:] = np.array(state.data.mocap_pos)
+                 mj_data.qpos[:] = np.array(state.data.qpos).flatten()
+                 mj_data.qvel[:] = np.array(state.data.qvel).flatten()
+                 mujoco.mj_forward(mj_model, mj_data)
+@@ -261,6 +264,7 @@ def run_record(env, policy, args, env_cfg, is_dict_obs, record_path: str):
+     jit_reset = jax.jit(env.reset)
+     jit_step = jax.jit(env.step)
+
++    rows = []
+     all_frames = []
+     render_every = 2
+     fps = 1.0 / env.dt / render_every
+@@ -285,6 +289,21 @@ def run_record(env, policy, args, env_cfg, is_dict_obs, record_path: str):
+               f"reward = {total_reward:.2f}, захват: {grasp_mark}, "
+               f"успех: {success_mark} (расстояние до цели = {final_pos_err:.3f} м, threshold = {SUCCESS_THRESHOLD:.2f} м)")
+
++        qpos = np.stack([s.data.qpos for s in trajectory])
++        xyz = qpos[:, 9:12]
++        # При reset ещё нет валидных координат site. В награде проверка идёт с первого шага.
++        gaps = np.stack([s.obs[46:49] for s in trajectory[1:]])
++        rows.append(dict(
++            seed=args.seed + ep, steps=len(trajectory) - 1,
++            x=xyz[0, 0], y=xyz[0, 1], noise=args.obs_noise,
++            reward=total_reward, reached=int(trajectory[-1].info["reached_box"]),
++            max_z=xyz[:, 2].max(), grasp=int(grasped),
++            distance=final_pos_err, success=int(success),
++            min_gap=np.linalg.norm(gaps, axis=1).min(),
++            max_qpos_shift=np.linalg.norm(qpos[:, :7] - qpos[0, :7], axis=1).max(),
++        ))
++        if not record_path:
++            continue
+         traj_subset = trajectory[::render_every]
+         frames = env.render(traj_subset, height=480, width=640)
+         all_frames.extend(frames)
+@@ -294,6 +313,13 @@ def run_record(env, policy, args, env_cfg, is_dict_obs, record_path: str):
+     print(f"\nИтого: захватов {grasps}/{n}, "
+           f"success rate = {successes}/{n}, "
+           f"средняя награда {mean_reward:.2f}")
++    if args.csv:
++        with open(args.csv, "x", newline="") as file:
++            writer = csv.DictWriter(file, fieldnames=rows[0], lineterminator="\n")
++            writer.writeheader()
++            writer.writerows(rows)
++    if not record_path:
++        return
+     print(f"\nСохранение видео: {record_path} ({len(all_frames)} кадров, {fps:.0f} fps)")
+     os.makedirs(os.path.dirname(record_path) or ".", exist_ok=True)
+     iio.imwrite(record_path, np.stack(all_frames), fps=fps)
+@@ -318,7 +344,7 @@ def main():
+     print(f"Эпизодов: {args.episodes}")
+     print()
+
+-    if args.record is not None:
++    if args.record is not None or args.csv:
+         run_record(env, policy, args, env_cfg, is_dict_obs, args.record)
+     else:
+         run_interactive(env, policy, args, env_cfg, is_dict_obs)

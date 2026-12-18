@@ -1,0 +1,22 @@
+qpos_strong
+qpos_strong Tesla T4 [CudaDevice(id=0)] 4096 1001
+Key device -- {CudaDevice(id=0)}
+50 Mean reward: 4055.85
+100 Mean reward: 4352.20
+150 Mean reward: 4437.82
+200 Mean reward: 4485.88
+250 Mean reward: 4503.71
+300 Mean reward: 4516.30
+350 Mean reward: 4523.33
+400 Mean reward: 4526.09
+450 Mean reward: 4527.83
+499 Mean reward: 4529.07
+500 Mean reward: 4529.07
+550 Mean reward: 4529.70
+600 Mean reward: 4529.51
+650 Mean reward: 4530.57
+700 Mean reward: 4531.62
+750 Mean reward: 4531.73
+800 Mean reward: 4532.41
+850 Mean reward: 4531.43
+900 Mean reward: 4531.88

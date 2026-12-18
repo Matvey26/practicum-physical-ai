@@ -1,0 +1,22 @@
+Learning iteration 499/500
+Total steps: 1280000
+Steps per second: 2897
+Collection time: 0.648s
+Learning time: 0.235s
+Mean value loss: 29.6572
+Mean surrogate loss: -0.0115
+Mean entropy loss: -12.2779
+Mean reward: 414.34
+Mean episode length: 150.00
+Learning rate: 1.5e-05
+Mean policy std: 1.123
+Mean episode box_target: 0.0285
+Mean episode gripper_box: 0.6064
+Mean episode no_floor_collision: 0.2785
+Mean episode out_of_bounds: 0.0000
+Mean episode robot_target_qpos: 0.1357
+Iteration time: 0.88s
+Time elapsed: 0:08:46
+ETA: 0:00:00
+Обучение завершено за 528 с (8.8 мин)
+Логи и чекпоинты: logs/max_iters_500
